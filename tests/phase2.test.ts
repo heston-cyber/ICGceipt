@@ -134,8 +134,8 @@ describe("T2.4 emails", () => {
     expect(m.text).toContain("https://icgceipts.hillsbuilds.com/?signin=123456&email=pat%40icgadv.com");
   });
   test("receipts go out in the sender's name on the verified address (no header injection)", () => {
-    process.env.EMAIL_FROM = "ICGceipt <receipts@hillsbuilds.com>";
-    expect(fromOnBehalf("Heston Hill")).toBe('"Heston Hill via ICGceipt" <receipts@hillsbuilds.com>');
+    process.env.EMAIL_FROM = "ICGceipt <receipts@icg.hillsbuilds.com>";
+    expect(fromOnBehalf("Heston Hill")).toBe('"Heston Hill via ICGceipt" <receipts@icg.hillsbuilds.com>');
     expect(fromOnBehalf('Evil" <x@y.com>\r\nBcc: z')).not.toMatch(/[\r\n<>]x@y/);
   });
 });

@@ -5,7 +5,7 @@ ICG's receipt app: snap a receipt on your phone, check what the AI read, tag the
 - **Live:** https://icgceipts.hillsbuilds.com (iPhone: Safari › Share › Add to Home Screen)
 - **Stack:** React + Vite (GitHub Pages) · Convex (database, files, server functions, sign-in) · Resend (email) · Claude API (receipt reading) · Google Apps Script (ICG Sheet)
 - **Sign-in:** emailed 6-digit code (one-tap link in the same email for Safari). Only invited crew and the `ADMIN_EMAILS` admins can get a code.
-- **Sending:** from the verified `receipts@hillsbuilds.com`, in the sender's name ("Pat Lee via ICGceipt"). Replies go to the sender, who is CC'd.
+- **Sending:** from the verified `receipts@icg.hillsbuilds.com`, in the sender's name ("Pat Lee via ICGceipt"). Replies go to the sender, who is CC'd.
 
 ## Setup (once)
 
@@ -19,8 +19,8 @@ Keys never go in the repo or chat. Paste them into the dashboards.
    - `RESEND_API_KEY`
    - `ANTHROPIC_API_KEY` (Phase 3)
    - `ICG_SHEET_URL` and `ICG_SHEET_SECRET` (Phase 4)
-3. **Run the "Convex setup" workflow once:** `ADMIN_EMAILS=hestonh@icgadv.com;SITE_URL=https://icgceipts.hillsbuilds.com;EMAIL_FROM=ICGceipt <receipts@hillsbuilds.com>`
-4. **Resend:** verify `hillsbuilds.com` (DNS records at GoDaddy).
+3. **Run the "Convex setup" workflow once:** `ADMIN_EMAILS=hestonh@icgadv.com;SITE_URL=https://icgceipts.hillsbuilds.com;EMAIL_FROM=ICGceipt <receipts@icg.hillsbuilds.com>`
+4. **Resend:** verify `icg.hillsbuilds.com` (DNS records at GoDaddy).
 5. **ICG Sheet (Phase 4):** open the Sheet › Extensions › Apps Script, paste `apps-script/Code.gs`, run `makeSecret` (copy the logged secret to Convex `ICG_SHEET_SECRET`), then Deploy › New deployment › Web app (Execute as **Me**, Who has access **Anyone**) and put the web app URL in Convex `ICG_SHEET_URL`. Rows land on a "Receipts" tab; photos go to an "ICGceipt photos" Drive folder next to the Sheet.
 6. **GoDaddy DNS:** `CNAME icgceipts → heston-cyber.github.io`.
 
