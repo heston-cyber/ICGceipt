@@ -1,10 +1,10 @@
 // Outgoing email through Resend. RESEND_API_KEY is set in the Convex dashboard, never in code.
-// The sender is a verified hillsbuilds.com address; receipts go out "on behalf of" the crew member
+// The sender is a verified icg.hillsbuilds.com address; receipts go out "on behalf of" the crew member
 // (their name in the From name, their address as Reply-To and CC) — Phase 4.
 
-export const FROM = () => (process.env.EMAIL_FROM ?? "").trim() || "ICGceipt <receipts@hillsbuilds.com>";
+export const FROM = () => (process.env.EMAIL_FROM ?? "").trim() || "ICGceipt <receipts@icg.hillsbuilds.com>";
 
-/** "Heston Hill via ICGceipt <receipts@hillsbuilds.com>" — the sender's name on the verified address. */
+/** "Heston Hill via ICGceipt <receipts@icg.hillsbuilds.com>" — the sender's name on the verified address. */
 export function fromOnBehalf(name: string): string {
   const addr = FROM().match(/<([^>]+)>/)?.[1] ?? FROM();
   const clean = name.replace(/["<>\r\n]/g, "").trim().slice(0, 60) || "ICG crew";

@@ -37,7 +37,7 @@ async function setup(t: T) {
 beforeEach(() => {
   process.env.ADMIN_EMAILS = "";
   process.env.RESEND_API_KEY = "test";
-  process.env.EMAIL_FROM = "ICGceipt <receipts@hillsbuilds.com>";
+  process.env.EMAIL_FROM = "ICGceipt <receipts@icg.hillsbuilds.com>";
   process.env.ICG_SHEET_URL = "https://script.google.com/macros/s/abc/exec";
   process.env.ICG_SHEET_SECRET = "s3cret";
   delete process.env.EMAIL_ONLY_TO;
@@ -109,7 +109,7 @@ describe("T4.3 sending", () => {
     await t.finishAllScheduledFunctions(vi.runAllTimers);
     vi.useRealTimers();
     const mail = calls.find((c) => c.url.includes("resend.com"))!.body;
-    expect(mail.from).toBe('"Pat Lee via ICGceipt" <receipts@hillsbuilds.com>');
+    expect(mail.from).toBe('"Pat Lee via ICGceipt" <receipts@icg.hillsbuilds.com>');
     expect(mail.to).toEqual(["acct@icgadv.com"]);
     expect(mail.cc).toEqual(["pat@icgadv.com"]);
     expect(mail.reply_to).toBe("pat@icgadv.com");
